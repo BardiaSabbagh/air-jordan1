@@ -14,7 +14,10 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#fff;-webkit-text-size-adjust:100%}
-body{background:#fff;color:var(--ink);font-family:var(--f-sans);font-weight:300;line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* overflow-x:clip (not hidden): it never turns <body> into its own scroll container,
+   which on iOS Safari leaves window.scrollY stuck at 0 and breaks position:sticky */
+html,body{overflow-x:clip}
+body{background:#fff;color:var(--ink);font-family:var(--f-sans);font-weight:300;line-height:1.45;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 ol{list-style:none}
 

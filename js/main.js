@@ -46,7 +46,13 @@
   const swoosh = $('#swoosh'), pen = $('#pen'), hint = $('#hint');
   const html = document.documentElement;
   let introDone = false;
-  html.style.overflow = 'hidden';
+  // Lock scrolling during the intro by blocking input, not with overflow:hidden on <html>
+  // (toggling that on iOS Safari can leave <body> as the scroller and freeze scrollY at 0).
+  const lockKeys = new Set([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End']);
+  const block = e => { if (!introDone) e.preventDefault(); };
+  addEventListener('wheel', block, { passive: false });
+  addEventListener('touchmove', block, { passive: false });
+  addEventListener('keydown', e => { if (!introDone && lockKeys.has(e.key)) e.preventDefault(); });
 
   const swooshLen = swoosh.getTotalLength();
   const DRAW_MS = reduce ? 1 : 3600;
@@ -65,7 +71,7 @@
     swoosh.style.strokeDashoffset = '0';
     swoosh.style.strokeLinejoin = 'round';
     introDone = true;
-    html.style.overflow = '';
+    window.scrollTo(0, 0);
     hint.style.opacity = 1;
   }
   requestAnimationFrame(drawSwoosh);
@@ -75,10 +81,15 @@
    * ------------------------------------------------------------------ */
   const secs = { intro: $('#intro'), shoe: $('#shoe'), above: $('#above'), archive: $('#archive') };
   const geo = {};
+  // Document position from layout offsets: independent of which element is scrolling
+  const docTop = el => { let t = 0; for (; el; el = el.offsetParent) t += el.offsetTop; return t; };
+  // Read scroll from whichever element actually scrolls (window, <html> or <body>)
+  const getY = () => Math.max(window.pageYOffset || 0,
+    document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
   function measure() {
     for (const k in secs) {
       const el = secs[k];
-      geo[k] = { top: el.getBoundingClientRect().top + scrollY, h: el.offsetHeight };
+      geo[k] = { top: docTop(el), h: el.offsetHeight };
     }
     placeCallouts();
   }
@@ -277,7 +288,7 @@
 
   function frame(now) {
     const dt = clamp((now - last) / 1000, 0, .05); last = now;
-    const target = window.scrollY;
+    const target = getY();
     sy += (target - sy) * (reduce ? 1 : damp(.1, dt));
     if (!Number.isFinite(sy) || Math.abs(target - sy) < .05) sy = target;
 
