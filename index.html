@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Syne:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 
@@ -26,17 +26,18 @@
           <p class="mono c2">Made by Bardia Sabbagh</p>
         </div>
       </div>
-      <!-- Minimal marks: path data from the Simple Icons set (simpleicons.org) -->
-      <svg id="nike" viewBox="0 7 24 9.6" aria-label="Nike" role="img">
-        <path id="swoosh" pathLength="1"
-          d="M24 7.8L6.442 15.276c-1.456.616-2.679.925-3.668.925-1.12 0-1.933-.392-2.437-1.177-.317-.504-.41-1.143-.28-1.918.13-.775.476-1.6 1.036-2.478.467-.71 1.232-1.643 2.297-2.8a6.122 6.122 0 00-.784 1.848c-.28 1.195-.028 2.072.756 2.632.373.261.886.392 1.54.392.522 0 1.11-.084 1.764-.252L24 7.8z"/>
-        <circle id="pen" r=".16" cx="24" cy="7.8"/>
+      <!-- Swoosh outline traced from assets/logos/swoosh.jpg (cropped, 4x) -->
+      <svg id="nike" viewBox="18 20 766 282" aria-label="Nike" role="img">
+        <path id="swoosh"
+          d="M128 27.22C128.31 27.14 128.58 27.68 128.57 28C128.54 29.1 128.28 30.2 127.88 31.21C125.61 36.9 122.83 42.38 120.57 48.08C118.27 53.89 116 59.72 114.2 65.71C112.07 72.8 110.29 80.01 108.77 87.27C107.99 91.04 107.62 94.89 107.31 98.73C107.02 102.44 106.89 106.16 106.96 109.88C107.03 113.53 107.26 117.19 107.73 120.81C108.17 124.18 108.79 127.54 109.69 130.81C110.58 134.09 111.71 137.31 113.08 140.42C114.38 143.33 115.93 146.14 117.69 148.81C119.51 151.59 121.55 154.25 123.79 156.71C126 159.16 128.42 161.44 131 163.5C133.44 165.45 136.06 167.2 138.78 168.72C141.63 170.32 144.62 171.68 147.67 172.84C150.93 174.07 154.28 175.05 157.67 175.85C161.55 176.77 165.48 177.56 169.45 177.99C175.28 178.62 181.14 179.02 187.01 179.02C193.53 179.02 200.06 178.66 206.55 178C215.36 177.1 224.13 175.88 232.85 174.34C241.7 172.78 250.53 171.02 259.21 168.72C429.65 123.48 599.79 77.1 770.19 31.73C772.21 31.19 774.33 30.92 776.42 31C776.81 31.02 777.04 31.6 777.06 32C777.07 32.38 776.77 32.74 776.48 33C775.78 33.65 775.04 34.3 774.16 34.69C729.67 53.96 684.99 72.8 640.43 91.93C511.25 147.39 382.18 203.11 252.95 258.45C241.68 263.28 230.44 268.2 218.94 272.43C206.31 277.08 193.53 281.38 180.59 285.09C170.7 287.92 160.67 290.29 150.54 292.04C141.81 293.55 132.96 294.29 124.12 294.88C118.76 295.23 113.38 295.05 108.01 294.86C103.85 294.71 99.68 294.53 95.57 293.88C90.07 293 84.56 291.96 79.25 290.25C73.93 288.54 68.75 286.32 63.84 283.67C59.62 281.39 55.58 278.69 51.98 275.53C48.25 272.25 44.93 268.49 42.01 264.49C38.71 259.98 35.77 255.17 33.39 250.11C30.95 244.92 29.03 239.45 27.62 233.89C26.18 228.24 25.22 222.43 24.88 216.61C24.52 210.44 24.81 204.21 25.52 198.07C26.28 191.56 27.61 185.11 29.26 178.76C30.93 172.38 33.07 166.11 35.46 159.96C38.21 152.89 41.27 145.94 44.66 139.16C48.38 131.7 52.44 124.4 56.78 117.28C61.91 108.85 67.36 100.61 73.05 92.55C79.09 83.99 85.35 75.58 91.94 67.44C102.49 54.38 113.25 41.48 124.46 28.99C125.34 28 126.72 27.53 128 27.22Z"/>
+        <circle id="pen" r="4.4" cx="128" cy="27.22"/>
       </svg>
 
-      <svg id="jordan" viewBox="0 0 24 29" aria-label="Air Jordan" role="img">
-        <path id="jumpman" pathLength="1"
-          d="M13.55 2.194v-.075c0-.35.113-.663.338-.938.225-.275.512-.412.862-.412s.663.112.938.337.425.525.45.9c.025.375-.088.688-.338.938s-.55.375-.9.375l-.225.075.075.112-.075.413-.15 1.2c.05.05.075.1.075.15l-.15.75c-.05.1-.1.175-.15.225l-.075.3a22.59 22.59 0 01-.45 1.575v.15c-.05.25-.087.45-.112.6-.025.15-.113.4-.263.75-.1.2-.1.525 0 .975l.075.075c0 .15.063.325.188.525s.187.375.187.525c.05 1-.025 1.85-.225 2.55l.15.45c.6.3.775.625.525.975l.375.15c.6.3 1.025.562 1.275.787.25.225.5.463.75.713.2.05.35.125.45.225l.225.075c1.05.7 2.1 1.55 3.15 2.55l.3.225v.075l-.075.15.225.15h.075c.15.1.25.15.3.15h.075c.05 0 .1-.025.15-.075l.15-.075c.1-.1.2-.175.3-.225h.3c.05 0 .05.025 0 .075l-.3.15-.375.45h.525l.525.075c.15-.05.275-.1.375-.15l.375-.225c.15-.05.3 0 .45.15h.075c.05.05.025.125-.075.225l-.9.825c-.25.2-.475.325-.675.375l-.975.675c-.05.05-.1.05-.15 0l-.225-.3-.15-.3-.188-.263-.225-.3-.187-.225-.15-.187-.3-.225c-.1 0-.2-.025-.3-.075l-.975-.75c-.15 0-.325-.075-.525-.225-.75-.65-1.25-1.05-1.5-1.2l-.45-.3-.9-.15c-.3-.05-.7-.2-1.2-.45l-.6-.3c-.4-.2-.675-.3-.825-.3l-.3-.15c-.2-.05-.35-.1-.45-.15l-.15-.15c-.1 0-.2.025-.3.075l-1.5.75-1.875.825c-.5.4-.975.725-1.425.975l-.825.375-1.275.9c-.1.1-.2.1-.3 0l-.15.15c-.15.05-.25.075-.3.075l-.3.15v.15H3.2l-.15.225c-.1.2-.2.312-.3.337-.1.025-.162.063-.187.113a.434.434 0 01-.075.112l-.15.15-.225.15-.338-.037-.45.075-.3.075c-.25.05-.45.012-.6-.113-.15-.125-.275-.312-.375-.562-.1-.15-.05-.275.15-.375l.075-.075c.05-.05.125-.075.225-.075h.45l.6-.225.3-.075c0-.1.025-.175.075-.225.05-.05.125-.075.225-.075v-.075a.666.666 0 01-.075-.3c-.05-.1-.063-.175-.037-.225.025-.05.05-.075.075-.075h.037l.075.225c.05.25.125.325.225.225l.075-.15c.05-.1.125-.15.225-.15l.15.15.15-.15-.075-.075c0-.05.025-.075.075-.075l.3-.3c.25-.3.55-.575.9-.825.7-.55 1.45-.975 2.25-1.275.25-.25.525-.375.825-.375.2-.35.5-.725.9-1.125.35-.25.6-.425.75-.525.1-.2.225-.3.375-.3h.075l.15-.15c.1-.05.175-.1.225-.15v-.375c0-.25.025-.45.075-.6.05-.15.175-.225.375-.225l.3-.3c-.1-.2-.15-.425-.15-.675h-.075c-.1-.15-.15-.3-.15-.45-.15-.25-.25-.45-.3-.6H9.65c-.05.15-.175.25-.375.3l-.075.15c-.2.35-.375.612-.525.787-.15.175-.425.388-.825.638-.25.25-.425.525-.525.825-.05.15-.05.3 0 .45l-.075.15h.075c0 .1.025.15.075.15h.075c.1.05.15.112.15.187s-.075.1-.225.075a.606.606 0 01-.337-.15c-.075-.075-.138-.112-.188-.112l-.225.225c-.1.15-.2.212-.3.187-.1-.025-.125-.062-.075-.112l.075-.075c.05-.1.05-.15 0-.15l-.6.15c-.05.05-.112.05-.187 0s-.063-.1.037-.15l.375-.15c0-.05-.025-.075-.075-.075-.2.1-.4.125-.6.075l-.375-.075-.075-.075c0-.05.025-.075.075-.075.2.05.45.025.75-.075l.525-.225.6-.675.075-.15c.2-.4.413-.763.638-1.088a3.68 3.68 0 01.712-.787l.075-.3c.1-.2.2-.375.3-.525.1-.15.225-.35.375-.6l.225-.3c.2-.3.425-.45.675-.45l.225-.225c.05-.05.075-.125.075-.225l.15-.15-.075-.075c-.3-.25-.45-.475-.45-.675-.05-.35.063-.65.338-.9s.55-.363.825-.338c.275.025.487.113.637.263l.15.15c.05 0 .075.025.075.075l.3.15v.225c.1.1.15.175.15.225.1-.15.25-.325.45-.525l.375-1.2c0-.2.05-.4.15-.6l.15-.225v-.15l.225-.9h.15l.225-.9a.933.933 0 000-.525l-.3-.75-.15-.6z"/>
-        <text id="jtext" x="12" y="27.4" text-anchor="middle">AIR JORDAN</text>
+      <!-- Jumpman outline traced from assets/logos/jumpman-photo.jpg (cropped) -->
+      <svg id="jordan" viewBox="0 0 957 1132" aria-label="Air Jordan" role="img">
+        <path id="jumpman"
+          d="M574 9.5C580.59 10.32 586.85 12.97 592.99 15.51C595.88 16.71 598.45 18.64 600.87 20.63C603.05 22.43 605.21 24.4 606.71 26.8C610.37 32.68 614.39 38.6 616.22 45.29C618.03 51.92 617.47 59 617.41 65.87C617.38 68.76 616.8 71.66 615.93 74.42C614.39 79.31 612.66 84.19 610.21 88.69C608.16 92.47 605.57 95.99 602.55 99.05C599.54 102.1 596.24 105.1 592.32 106.82C585.65 109.76 578.06 110.11 571.28 112.8C569.59 113.47 567.97 114.94 567.44 116.69C566.32 120.36 567.42 124.43 566.59 128.18C565.82 131.72 563.22 134.74 562.69 138.32C562.08 142.45 563.52 146.67 563.27 150.84C562.87 157.6 561.01 164.23 560.75 171C560.49 177.51 562.08 184.01 561.7 190.51C561.23 198.65 559.63 206.69 558.21 214.71C557.88 216.53 557.35 218.35 556.47 219.97C554.61 223.34 551.24 225.91 550.05 229.56C548.14 235.42 549.09 241.94 547.35 247.85C545.5 254.16 541.28 259.59 539.37 265.88C536.58 275 534.73 284.42 533.32 293.85C531.4 306.8 532.2 320.13 529.4 332.92C527.4 342.1 521.46 350.05 519.06 359.13C517.62 364.59 518 370.41 518 376.06C517.99 378.87 518.35 381.71 519.04 384.43C520.61 390.63 522.34 396.82 524.76 402.74C528.64 412.25 534.15 421.04 537.89 430.61C539.61 435 540.44 439.72 541.06 444.39C542.11 452.36 542.67 460.4 542.88 468.44C543.06 475.13 542.64 481.84 542.21 488.52C541.81 494.77 541.46 501.05 540.39 507.22C539.02 515.16 536.06 522.78 534.89 530.75C534.43 533.91 534.87 537.18 535.54 540.3C536.4 544.34 537.74 548.29 539.44 552.06C540.22 553.8 541.44 555.38 542.89 556.62C546.53 559.71 550.89 561.88 554.58 564.92C556.59 566.56 558.48 568.43 559.91 570.59C561.56 573.1 563.02 575.83 563.72 578.76C564.68 582.78 563.66 587.15 564.81 591.13C565.43 593.31 566.89 595.48 568.87 596.59C578.11 601.77 588.57 604.53 597.84 609.66C603.04 612.54 607.07 617.18 612.01 620.49C617.67 624.28 624.01 626.99 629.58 630.92C634.81 634.59 639.98 638.49 644.29 643.21C649.44 648.85 652.72 656 657.75 661.75C663.18 667.95 668.66 674.39 675.54 678.92C686.73 686.3 700.23 689.69 711.39 697.1C724.21 705.63 735.63 716.13 747.04 726.46C759.79 738.01 771.2 750.99 783.82 762.69C785.25 764.02 787.14 764.84 789.02 765.39C793.9 766.81 799.65 765.83 803.93 768.57C813.47 774.68 820.24 784.38 829.3 791.17C832.48 793.55 836.49 794.59 840.27 795.82C841.46 796.2 842.91 796.53 844.01 795.94C853.72 790.74 862.59 784.09 872.2 778.71C874.12 777.63 876.3 776.93 878.49 776.62C878.98 776.55 879.58 777.18 879.53 777.67C879.45 778.5 878.77 779.19 878.17 779.76C871.69 785.88 864.34 791.1 858.33 797.68C857.43 798.66 857.47 800.52 858.14 801.68C858.94 803.07 860.59 804.08 862.18 804.31C871.44 805.65 880.84 806.84 890.18 806.3C895.75 805.99 901.09 803.8 906.3 801.8C913.17 799.16 919.16 794.21 926.3 792.42C931.45 791.14 936.96 792.09 942.21 792.85C943.34 793.01 944.38 794.03 944.82 795.08C945.26 796.12 945.31 797.6 944.56 798.43C935.01 809.06 925.29 819.65 914.42 828.92C906.74 835.48 897.27 839.64 889.18 845.68C877 854.74 865.77 865.01 853.67 874.17C851.51 875.81 849.07 877.13 846.5 877.98C844.65 878.59 842.57 878.96 840.69 878.45C839.23 878.06 837.86 876.87 837.24 875.49C835.65 871.93 836.25 867.56 834.32 864.18C831.26 858.83 825.91 855.09 822.61 849.89C819.78 845.42 819.36 839.57 816.08 835.41C811.85 830.02 806.1 825.98 800.6 821.9C790.96 814.74 779.91 809.52 770.76 801.74C766.4 798.04 765.06 791.49 760.6 787.9C749.33 778.84 736.75 771.47 724.18 764.32C708.02 755.14 690.75 748.04 674.52 738.98C667.19 734.88 661.27 728.34 653.61 724.9C645.19 721.12 635.43 721.15 626.91 717.6C611.59 711.21 597.77 701.57 582.44 695.22C579.6 694.05 576.14 694.39 573.23 695.38C566.58 697.66 560.97 702.43 554.36 704.84C551.74 705.8 548.54 706.5 546 705.34C541.05 703.09 538.13 697.54 533.21 695.22C526.39 692 518.49 691.72 511.44 689.05C500.15 684.76 488.41 680.99 478.3 674.37C474.78 672.07 474.96 666.5 472.18 663.34C470.71 661.66 468.35 660.43 466.13 660.52C462.72 660.67 459.44 662.25 456.51 663.99C455.12 664.82 453.86 666.34 453.7 667.95C453.55 669.39 454.72 670.74 455.73 671.78C458.29 674.44 461.88 676.02 464.22 678.88C464.98 679.8 465.31 681.58 464.49 682.45C460.02 687.2 453.82 690.09 449.27 694.77C445.11 699.04 443.38 705.58 438.57 709.09C435.97 710.98 432.06 710.34 428.93 709.6C419.21 707.27 410.09 702.88 400.51 700C394.96 698.33 389.33 696.79 383.59 695.96C380.28 695.48 376.88 695.65 373.57 696.11C369.48 696.67 365.43 697.67 361.52 699C357.68 700.3 353.61 701.46 350.41 703.95C346.87 706.7 345.39 711.61 341.81 714.31C334.61 719.73 326.53 723.91 318.49 727.98C313.03 730.75 307.43 733.6 301.42 734.8C296.82 735.72 291.61 732.2 287.36 734.19C282.92 736.27 282.29 743.01 278.18 745.68C271.52 750.02 262.72 750.23 256.05 754.55C239.89 765.02 225.64 778.18 210.23 789.73C205.63 793.18 201.33 797.3 196.03 799.52C190.09 802.02 183.16 801.34 177.13 803.63C172.13 805.52 167.67 808.69 163.38 811.89C155.41 817.83 147.42 823.86 140.46 830.96C135.29 836.23 132.4 843.46 127.24 848.75C124.69 851.36 120.46 851.78 117.77 854.25C112.19 859.35 108.24 866.06 102.69 871.2C100.23 873.48 97.18 875.19 94 876.27C91.78 877.02 89.28 876.87 86.96 876.53C84.96 876.24 82.96 875.52 81.28 874.41C80.24 873.71 79.5 872.53 79.13 871.34C78.18 868.33 78.77 864.87 77.39 862.04C76.76 860.75 74.97 859.54 73.6 859.98C71.34 860.72 69.45 862.77 68.44 864.92C66.92 868.15 67.98 872.25 66.34 875.42C65.1 877.81 62.68 879.58 60.24 880.74C57.03 882.27 53.42 883.05 49.87 883.26C45.35 883.54 40.64 883.57 36.32 882.2C31.41 880.65 27.01 877.68 22.8 874.7C19.52 872.39 16.51 869.61 14.05 866.45C12.22 864.1 10.66 861.35 10.12 858.42C9.56 855.44 9.58 852.1 10.86 849.35C12.14 846.58 14.68 844.39 17.33 842.88C22.24 840.06 27.66 838.13 33.11 836.6C38.91 834.97 45.12 835.11 50.91 833.45C59.68 830.94 68.67 828.57 76.65 824.15C80.16 822.19 81.54 817.73 84.38 814.88C86.96 812.29 91.69 811.36 92.81 807.88C94.27 803.36 91.2 798.48 91.22 793.73C91.22 792.17 91.56 790.2 92.86 789.34C93.82 788.71 95.27 789.74 96.07 790.55C98.55 793.03 99.76 796.65 102.42 798.94C103.64 799.99 105.68 800.77 107.13 800.06C119.23 794.1 131.63 788.13 141.97 779.47C157.52 766.45 169.36 749.52 184.09 735.59C187.78 732.11 192.45 729.77 196.97 727.46C206.81 722.43 217.55 719.19 227.09 713.62C243.49 704.02 259.6 693.77 274.58 682.08C283.5 675.12 289.9 665.36 298.43 657.92C305.44 651.8 314.27 647.93 321.04 641.55C325.39 637.44 327.1 631.06 331.35 626.86C338.1 620.18 346.63 615.53 353.71 609.2C357.4 605.9 359.87 601.37 363.55 598.05C367.11 594.85 371.63 592.87 375.27 589.77C379.21 586.41 382.91 582.72 386.23 578.74C387.28 577.49 387.89 575.86 388.22 574.26C388.8 571.51 387.9 568.48 388.92 565.86C390.02 563.04 393.97 561.57 394.35 558.56C394.8 555.04 391.74 551.92 391.12 548.43C390.8 546.65 390.31 544.32 391.57 543.03C396.26 538.27 402.78 535.69 407.89 531.39C409.88 529.7 411.49 527.52 412.73 525.22C413.55 523.68 414.19 521.85 413.91 520.13C412.37 511 410.16 501.96 407.35 493.14C405.58 487.61 403.08 482.31 400.24 477.25C396.45 470.54 392.54 463.8 387.52 457.96C385.98 456.16 383.43 455.18 381.07 454.97C379.08 454.79 377.04 455.74 375.4 456.87C371.11 459.82 366.81 462.98 363.52 467.02C359.23 472.29 357.1 479.07 352.95 484.45C344.73 495.13 336.2 505.65 326.55 515.05C318.3 523.09 307.39 528.15 299.47 536.52C297.26 538.86 298.41 542.91 297.31 545.94C295.25 551.62 291.49 556.67 290.02 562.53C288.74 567.66 288.91 573.09 289.21 578.36C289.39 581.66 289.59 585.29 291.45 588.02C293.83 591.51 298.84 592.57 301.26 596.03C302.17 597.32 301.32 599.46 300.29 600.65C299.36 601.73 297.62 601.85 296.2 601.89C293.63 601.96 290.97 601.82 288.54 600.98C283.82 599.35 279.83 595.86 275.01 594.55C273.5 594.14 271.79 595.12 270.56 596.1C267.61 598.44 265.68 601.89 262.79 604.3C260.85 605.92 258.64 607.39 256.2 608.07C254.84 608.45 253.19 608.13 252.05 607.31C249.54 605.48 248.82 600.82 245.74 600.48C239.49 599.77 233.58 603.92 227.32 604.52C226.03 604.64 224.67 603.64 223.96 602.56C222.14 599.77 222.92 595.05 220.04 593.39C214.65 590.25 207.64 591.55 201.7 589.64C200.43 589.23 198.92 587.96 199.05 586.64C199.19 585.35 200.98 584.74 202.23 584.42C210.37 582.32 218.83 581.64 226.94 579.44C231.12 578.3 235.11 576.46 238.94 574.44C241.69 572.98 244.31 571.2 246.58 569.07C252.75 563.26 258.63 557.1 264.18 550.68C267.15 547.24 269.87 543.55 272.06 539.57C279.01 526.96 284.49 513.58 291.53 501.03C295.41 494.12 300.09 487.67 304.78 481.28C309.56 474.79 315.56 469.2 319.93 462.43C322.81 457.97 323.67 452.44 326.35 447.86C329.74 442.09 334.58 437.27 338.04 431.55C346.66 417.3 353.79 402.2 362.53 388.03C364.01 385.62 366.15 383.55 368.56 382.07C374.09 378.67 380.71 377.23 386.08 373.58C389.21 371.45 391.49 368.22 393.57 365.07C395.49 362.17 396.95 358.95 397.96 355.63C398.5 353.83 398.58 351.83 398.14 350.01C397.76 348.44 396.77 347 395.59 345.91C391.41 342.04 386.02 339.52 382.23 335.27C380.35 333.17 379.8 330.15 379.09 327.42C378.28 324.29 377.57 321.06 377.71 317.83C377.93 312.71 378.25 307.41 380.16 302.66C382.31 297.29 385.59 292.26 389.64 288.14C394.48 283.2 400.38 279.31 406.4 275.9C409.63 274.06 413.41 273.3 417.07 272.6C420.23 272 423.49 271.81 426.71 272.02C429.43 272.21 432.13 272.88 434.71 273.79C438.99 275.32 443.28 276.97 447.17 279.33C450.61 281.41 453.15 284.77 456.51 286.99C459.42 288.9 463.23 289.37 465.87 291.64C468.41 293.83 469.2 297.55 471.54 299.95C473.36 301.81 475.58 303.55 478.11 304.16C480.24 304.68 482.78 304.33 484.62 303.12C487.78 301.06 490.83 298.31 492.34 294.85C495.81 286.87 496.49 277.95 499.18 269.68C501.08 263.83 504.41 258.49 506.06 252.57C508.06 245.38 508.05 237.74 510.06 230.56C511.4 225.76 514.76 221.67 516.05 216.86C517.4 211.84 516.84 206.47 517.9 201.38C519.06 195.87 520.51 190.38 522.69 185.18C525.36 178.81 530.18 173.4 532.36 166.85C535.97 156.01 538.61 144.77 539.9 133.42C540.5 128.12 539.53 122.63 537.99 117.52C536.02 111.02 531.99 105.32 529.5 99.01C525.84 89.78 522.17 80.51 519.54 70.94C518.49 67.1 518.4 63.02 518.51 59.04C518.61 55.2 519.1 51.34 520.16 47.65C521.66 42.49 523.24 37.18 526.16 32.66C529.36 27.71 533.45 23.18 538.24 19.74C543.7 15.81 549.94 12.79 556.41 10.93C562.07 9.32 568.16 8.77 574 9.5Z"/>
+        <text id="jtext" x="478" y="1017" text-anchor="middle">AIR JORDAN</text>
       </svg>
 
       <p class="hint mono" id="hint"><span>Scroll</span><i></i></p>
@@ -48,6 +49,80 @@
   <section id="shoe" class="pin" style="--h:760">
     <div class="stage">
       <canvas id="canvas" aria-label="Air Jordan 1 rotating 360 degrees"></canvas>
+
+      <!-- Achievements: two lists that flow up along an ellipse around the shoe -->
+      <div class="ach l" id="achL" aria-label="Michael Jordan, achievements">
+        <ul>
+          <li class="lab">Michael Jordan</li>
+          <li>6× NBA Champion — 1991–93, 1996–98</li>
+          <li>6× NBA Finals MVP</li>
+          <li>5× NBA Most Valuable Player</li>
+          <li>14× NBA All-Star</li>
+          <li>3× NBA All-Star Game MVP</li>
+          <li>10× NBA scoring champion — NBA record</li>
+          <li>7 straight scoring titles, 1987–93 — tied record</li>
+          <li>Defensive Player of the Year, 1988</li>
+          <li>9× All-Defensive First Team</li>
+          <li>10× All-NBA First Team</li>
+          <li>1× All-NBA Second Team</li>
+          <li>Rookie of the Year, 1985</li>
+          <li>NBA All-Rookie First Team</li>
+          <li>2× Slam Dunk Contest champion</li>
+          <li>3× NBA steals leader</li>
+          <li>30.12 PPG — career scoring average record</li>
+          <li>≈33.45 PPG — playoff scoring average record</li>
+          <li>32,292 regular-season points</li>
+          <li>5,987 playoff points</li>
+          <li>2,514 regular-season steals</li>
+          <li>376 playoff steals</li>
+          <li>63 points vs Boston, 1986 — playoff single-game record</li>
+          <li>37.1 PPG in 1986–87</li>
+          <li>8 seasons averaging 30+ PPG</li>
+          <li>6 NBA Finals, 6 championships</li>
+          <li>Two separate three-peats</li>
+          <li>Olympic gold, 1992 Dream Team</li>
+          <li>Olympic gold, 1984</li>
+          <li>Pan American Games gold, 1983</li>
+          <li>Tournament of the Americas gold, 1992</li>
+          <li>NCAA national champion, 1982</li>
+          <li>Naismith College Player of the Year, 1984</li>
+          <li>Wooden Award, 1984</li>
+          <li>2× consensus First-Team All-American</li>
+          <li>3× ACC regular-season champion</li>
+          <li>Naismith Hall of Fame, 2009</li>
+          <li>FIBA Hall of Fame, 2015</li>
+          <li>NBA 50th Anniversary Team</li>
+          <li>NBA 75th Anniversary Team</li>
+          <li>Presidential Medal of Freedom, 2016</li>
+          <li>No. 23 retired by the Chicago Bulls</li>
+          <li>No. 23 retired by the Miami Heat — he never played there</li>
+        </ul>
+      </div>
+      <div class="ach r" id="achR" aria-label="Air Jordan 1, achievements">
+        <ul>
+          <li class="lab">Air Jordan 1</li>
+          <li>Released in 1985</li>
+          <li>Designed by Peter Moore</li>
+          <li>The first signature shoe in the Air Jordan line</li>
+          <li>≈$126 million in first-year sales</li>
+          <li>Made athlete signature sneakers a major category</li>
+          <li>A landmark in basketball design and streetwear</li>
+          <li>Helped popularise sneaker collecting</li>
+          <li>Bred: tied to Nike’s “Banned” ad campaign</li>
+          <li>Chicago: one of the most recognised sneakers worldwide</li>
+          <li>Royal: a defining original colourway</li>
+          <li>Black Toe: an enduring classic</li>
+          <li>A staple of retro releases</li>
+          <li>Still sold in new editions decades later</li>
+          <li>One of fashion’s most influential basketball silhouettes</li>
+          <li>Made the Wings logo a basketball identity</li>
+          <li>Linked basketball, fashion, music and youth culture</li>
+          <li>A pillar of the resale and collector market</li>
+          <li>Game-worn 1985 pair: $560,000 at auction, 2020</li>
+          <li>Set Nike’s athlete-centred signature model</li>
+          <li>Recognised far beyond the court</li>
+        </ul>
+      </div>
 
       <div class="chap hero l" data-a="-.07">
         <div class="t">
@@ -100,12 +175,24 @@
     </div>
   </section>
 
-  <!-- 02 · FROM ABOVE --------------------------------------------------- -->
+  <!-- 02 · FROM ABOVE / THE PAIR (with colourway switcher) --------------- -->
   <section id="above" class="pin" style="--h:420">
     <div class="stage">
-      <div class="above-img" id="aboveImg">
-        <img id="imgTop" src="assets/shoe/yellow-ochre/top-view.jpg" alt="Air Jordan 1 seen from above">
-        <img id="imgPair" src="assets/shoe/yellow-ochre/pair-view.jpg" alt="Air Jordan 1 pair, three-quarter view">
+      <div class="above-img" id="aboveImg" data-hover title="Click to switch to the next colourway">
+        <div class="ph" id="phTop">
+          <img data-k="yellow-ochre" class="on" src="assets/shoe/yellow-ochre/top-view.jpg" alt="Air Jordan 1 Yellow Ochre seen from above">
+          <img data-k="washed-black" data-src="assets/shoe/washed-black/top-view.jpg" alt="Air Jordan 1 Washed Black seen from above">
+          <img data-k="black-toe" data-src="assets/shoe/black-toe/top-view.jpg" alt="Air Jordan 1 Black Toe Reimagined seen from above">
+          <img data-k="hyper-royal" data-src="assets/shoe/hyper-royal/top-view.jpg" alt="Air Jordan 1 Hyper Royal Smoke Grey seen from above">
+          <img data-k="palomino" data-src="assets/shoe/palomino/top-view.jpg" alt="Air Jordan 1 Palomino seen from above">
+        </div>
+        <div class="ph" id="phPair">
+          <img data-k="yellow-ochre" class="on" src="assets/shoe/yellow-ochre/pair-view.jpg" alt="Air Jordan 1 Yellow Ochre pair, three-quarter view">
+          <img data-k="washed-black" data-src="assets/shoe/washed-black/pair-view.jpg" alt="Air Jordan 1 Washed Black pair, three-quarter view">
+          <img data-k="black-toe" data-src="assets/shoe/black-toe/pair-view.jpg" alt="Air Jordan 1 Black Toe Reimagined pair, three-quarter view">
+          <img data-k="hyper-royal" data-src="assets/shoe/hyper-royal/pair-view.jpg" alt="Air Jordan 1 Hyper Royal Smoke Grey pair, three-quarter view">
+          <img data-k="palomino" data-src="assets/shoe/palomino/pair-view.jpg" alt="Air Jordan 1 Palomino pair, three-quarter view">
+        </div>
       </div>
       <div class="above-t a1" id="aboveA">
         <p class="mono">06 — From above</p>
@@ -115,39 +202,80 @@
         <p class="mono">07 — Together</p>
         <h2 class="serif">A pair is<br><em>a statement.</em></h2>
       </div>
-    </div>
-  </section>
 
-  <!-- 03 · COLOURWAYS --------------------------------------------------- -->
-  <section id="colours">
-    <div class="c-wrap">
-      <header>
-        <p class="mono">08 — Colourways</p>
-        <h2 class="serif">Five ways <em>to wear it.</em></h2>
-      </header>
-      <ol class="c-list" id="cList">
-        <li data-k="yellow-ochre"><span class="mono">01</span><b class="wide">Yellow Ochre</b><img class="inl" loading="lazy" src="assets/shoe/yellow-ochre/pair-view.jpg" alt=""></li>
-        <li data-k="washed-black"><span class="mono">02</span><b class="wide">Washed Black</b><img class="inl" loading="lazy" src="assets/shoe/washed-black/pair-view.jpg" alt=""></li>
-        <li data-k="black-toe"><span class="mono">03</span><b class="wide">Black Toe Reimagined</b><img class="inl" loading="lazy" src="assets/shoe/black-toe/pair-view.jpg" alt=""></li>
-        <li data-k="hyper-royal"><span class="mono">04</span><b class="wide">Hyper Royal Smoke Grey</b><img class="inl" loading="lazy" src="assets/shoe/hyper-royal/pair-view.jpg" alt=""></li>
-        <li data-k="palomino"><span class="mono">05</span><b class="wide">Palomino</b><img class="inl" loading="lazy" src="assets/shoe/palomino/pair-view.jpg" alt=""></li>
-      </ol>
-      <div class="c-panel" id="cPanel" aria-hidden="true">
-        <img data-k="yellow-ochre" class="on" src="assets/shoe/yellow-ochre/pair-view.jpg" alt="">
-        <img data-k="washed-black" src="assets/shoe/washed-black/pair-view.jpg" alt="">
-        <img data-k="black-toe" src="assets/shoe/black-toe/pair-view.jpg" alt="">
-        <img data-k="hyper-royal" src="assets/shoe/hyper-royal/pair-view.jpg" alt="">
-        <img data-k="palomino" src="assets/shoe/palomino/pair-view.jpg" alt="">
+      <div class="sw" id="sw" role="group" aria-label="Choose a colourway">
+        <p class="mono sw-k">Colourway <b id="swName">Yellow Ochre</b></p>
+        <ul>
+          <li><button type="button" data-k="yellow-ochre" aria-pressed="true" style="--c1:#C68418;--c2:#151515"><i></i><span>Yellow Ochre</span></button></li>
+          <li><button type="button" data-k="washed-black" aria-pressed="false" style="--c1:#979899;--c2:#2a2a2a"><i></i><span>Washed Black</span></button></li>
+          <li><button type="button" data-k="black-toe" aria-pressed="false" style="--c1:#A81B2B;--c2:#151515"><i></i><span>Black Toe Reimagined</span></button></li>
+          <li><button type="button" data-k="hyper-royal" aria-pressed="false" style="--c1:#51739A;--c2:#B9BBC0"><i></i><span>Hyper Royal Smoke Grey</span></button></li>
+          <li><button type="button" data-k="palomino" aria-pressed="false" style="--c1:#6E5039;--c2:#1d1d1d"><i></i><span>Palomino</span></button></li>
+        </ul>
+        <p class="mono sw-tip">Hover the shoe to preview the next colour · click to switch</p>
       </div>
     </div>
   </section>
 
-  <!-- 04 · ARCHIVE + CALLOUTS (one pinned screen, items pop in one by one) -->
-  <section id="archive" class="pin" style="--h:820">
+  <!-- 03 · THE ORIGINALS (five OG colourways) --------------------------- -->
+  <section id="colours">
+    <div class="c-wrap">
+      <header>
+        <p class="mono">08 — The originals</p>
+        <h2 class="serif">Five colours <em>that started it.</em></h2>
+      </header>
+      <ol class="c-list" id="cList">
+        <li data-k="chicago">
+          <span class="mono">01</span><b class="wide">Chicago</b>
+          <span class="dots" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#C8102E"></i><i style="background:#000000"></i></span>
+          <small class="mono">White · Varsity Red · Black · #FFFFFF #C8102E #000000</small>
+          <img class="inl" loading="lazy" src="assets/og/chicago-og.jpg" alt="Air Jordan 1 High OG Chicago, side view">
+        </li>
+        <li data-k="bred">
+          <span class="mono">02</span><b class="wide">Bred</b>
+          <span class="dots" aria-hidden="true"><i style="background:#000000"></i><i style="background:#C8102E"></i></span>
+          <small class="mono">Black · Red — “Banned” · #000000 #C8102E</small>
+          <img class="inl" loading="lazy" src="assets/og/bred.jpg" alt="Air Jordan 1 High OG Bred, side view">
+        </li>
+        <li data-k="royal">
+          <span class="mono">03</span><b class="wide">Royal</b>
+          <span class="dots" aria-hidden="true"><i style="background:#000000"></i><i style="background:#4169E1"></i></span>
+          <small class="mono">Black · Royal Blue · #000000 #4169E1</small>
+          <img class="inl" loading="lazy" src="assets/og/royal-og.jpg" alt="Air Jordan 1 High OG Royal, side view">
+        </li>
+        <li data-k="black-toe">
+          <span class="mono">04</span><b class="wide">Black Toe</b>
+          <span class="dots" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#000000"></i><i style="background:#C8102E"></i></span>
+          <small class="mono">White · Black · Red · #FFFFFF #000000 #C8102E</small>
+          <img class="inl" loading="lazy" src="assets/og/black-toe.jpg" alt="Air Jordan 1 High OG Black Toe, side view">
+        </li>
+        <li data-k="shadow">
+          <span class="mono">05</span><b class="wide">Shadow</b>
+          <span class="dots" aria-hidden="true"><i style="background:#222222"></i><i style="background:#808080"></i></span>
+          <small class="mono">Black · Grey · #222222 #808080</small>
+          <img class="inl" loading="lazy" src="assets/og/shadow-og.jpg" alt="Air Jordan 1 High OG Shadow, side view">
+        </li>
+      </ol>
+      <div class="c-panel" id="cPanel" aria-hidden="true">
+        <img data-k="chicago" class="on" src="assets/og/chicago-og.jpg" alt="">
+        <img data-k="bred" src="assets/og/bred.jpg" alt="">
+        <img data-k="royal" src="assets/og/royal-og.jpg" alt="">
+        <img data-k="black-toe" src="assets/og/black-toe.jpg" alt="">
+        <img data-k="shadow" src="assets/og/shadow-og.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · ARCHIVE → SIX RINGS (one pinned screen) ---------------------- -->
+  <section id="archive" class="pin" style="--h:1200">
     <div class="stage">
-      <header class="a-head">
+      <header class="a-head" id="aHead1">
         <p class="mono">09 — Archive</p>
         <h2 class="serif">Worn, <em>never shelved.</em></h2>
+      </header>
+      <header class="a-head a-head2" id="aHead2" aria-hidden="true">
+        <p class="mono">10 — Six rings</p>
+        <h2 class="serif">One for <em>every season.</em></h2>
       </header>
 
       <div class="a-grid">
@@ -155,37 +283,49 @@
         <article class="item" data-tx=".67" data-ty=".61" style="--ar:399/501;--arn:0.796">
           <figure><img src="assets/mj/mj03.jpg" alt="Michael Jordan holding a pair of Air Jordan 1s"></figure>
           <div class="cap"><span class="mono">(01)</span><p class="serif">Carried, <em>not just worn.</em></p><small class="mono">Two pairs under one arm</small></div>
-          <svg class="co" aria-hidden="true"><path pathLength="1"/><circle r="4"/></svg>
+          <svg class="co" aria-hidden="true"><path/><circle r="4"/></svg>
+          <div class="ring"><figure><img loading="lazy" src="assets/rings/1991.webp" alt="Michael Jordan holding the championship trophy, 1991"></figure>
+            <p class="mono">1991 · Ring 1</p><p class="serif">First title: the Lakers, beaten <em>4–1.</em></p></div>
         </article>
 
         <article class="item" data-tx=".40" data-ty=".85" style="--ar:494/619;--arn:0.798">
           <figure><img src="assets/mj/mj01.jpg" alt="Michael Jordan dribbling in a red Bulls uniform"></figure>
           <div class="cap"><span class="mono">(02)</span><p class="serif">Chicago colours, <em>on court.</em></p><small class="mono">Red, white, black</small></div>
-          <svg class="co" aria-hidden="true"><path pathLength="1"/><circle r="4"/></svg>
+          <svg class="co" aria-hidden="true"><path/><circle r="4"/></svg>
+          <div class="ring"><figure><img loading="lazy" src="assets/rings/1992.jpg" alt="Michael Jordan with the trophy, 1992"></figure>
+            <p class="mono">1992 · Ring 2</p><p class="serif">Six threes in one half against Portland, <em>then the shrug.</em></p></div>
         </article>
 
         <article class="item" data-tx=".27" data-ty=".60" style="--ar:399/501;--arn:0.796">
           <figure><img src="assets/mj/mj04.jpg" alt="Jordan 1 Bred poster with a dunk"></figure>
           <div class="cap"><span class="mono">(03)</span><p class="serif">The pair that became <em>a name.</em></p><small class="mono">“Bred”</small></div>
-          <svg class="co" aria-hidden="true"><path pathLength="1"/><circle r="4"/></svg>
+          <svg class="co" aria-hidden="true"><path/><circle r="4"/></svg>
+          <div class="ring"><figure><img loading="lazy" src="assets/rings/1993.jpg" alt="Michael Jordan holding up three fingers, 1993"></figure>
+            <p class="mono">1993 · Ring 3</p><p class="serif">Three straight, <em>41.0 points a game</em> in the Finals.</p></div>
         </article>
 
         <article class="item" data-tx=".20" data-ty=".91" style="--ar:400/600;--arn:0.667">
           <figure><img src="assets/mj/mj02.jpg" alt="Michael Jordan in a black Bulls uniform holding the ball"></figure>
           <div class="cap"><span class="mono">(04)</span><p class="serif">A high collar, <em>a low stance.</em></p><small class="mono">Ball in hand, eyes up</small></div>
-          <svg class="co" aria-hidden="true"><path pathLength="1"/><circle r="4"/></svg>
+          <svg class="co" aria-hidden="true"><path/><circle r="4"/></svg>
+          <div class="ring"><figure><img loading="lazy" src="assets/rings/1996.jpg" alt="Michael Jordan celebrating, 1996"></figure>
+            <p class="mono">1996 · Ring 4</p><p class="serif">Back from baseball: 72–10, <em>a title on Father’s Day.</em></p></div>
         </article>
 
         <article class="item" data-tx=".26" data-ty=".81" style="--ar:496/619;--arn:0.801">
           <figure><img src="assets/mj/mj05.jpg" alt="Michael Jordan in mid-air against the Knicks"></figure>
           <div class="cap"><span class="mono">(05)</span><p class="serif">Mid-air, <em>and the shoe goes with him.</em></p><small class="mono">At the Garden</small></div>
-          <svg class="co" aria-hidden="true"><path pathLength="1"/><circle r="4"/></svg>
+          <svg class="co" aria-hidden="true"><path/><circle r="4"/></svg>
+          <div class="ring"><figure><img loading="lazy" src="assets/rings/1997.jpg" alt="Michael Jordan waving to the crowd, 1997"></figure>
+            <p class="mono">1997 · Ring 5</p><p class="serif">The Flu Game: <em>38 points</em> in Game 5 at Utah.</p></div>
         </article>
 
         <article class="item" data-tx=".27" data-ty=".86" style="--ar:495/618;--arn:0.801">
           <figure><img src="assets/mj/mj06.jpg" alt="Michael Jordan crouching courtside"></figure>
           <div class="cap"><span class="mono">(06)</span><p class="serif">Courtside, crouched, <em>Swoosh at eye level.</em></p><small class="mono">A moment between plays</small></div>
-          <svg class="co" aria-hidden="true"><path pathLength="1"/><circle r="4"/></svg>
+          <svg class="co" aria-hidden="true"><path/><circle r="4"/></svg>
+          <div class="ring"><figure><img loading="lazy" src="assets/rings/1998.webp" alt="Michael Jordan from behind, 1998"></figure>
+            <p class="mono">1998 · Ring 6</p><p class="serif">The last shot as a Bull: <em>the Game 6 winner</em> at Utah.</p></div>
         </article>
 
       </div>
@@ -198,6 +338,9 @@
   <p class="mono">An interactive archive · Built from local images</p>
 </footer>
 
-<script src="js/main.js?v=2"></script>
+<!-- hover reveal: the photo behind the Air Jordan outline, and the next colourway on the shoes -->
+<canvas id="liq" aria-hidden="true"></canvas>
+
+<script src="js/main.js?v=10"></script>
 </body>
 </html>
