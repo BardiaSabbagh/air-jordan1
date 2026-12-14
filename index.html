@@ -8,11 +8,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Syne:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 
 <div id="progress" aria-hidden="true"><i></i></div>
+
+<!-- section rail: one click to any part of the page -->
+<nav id="rail" aria-label="Sections">
+  <a href="#intro"><span class="mono">Intro</span><i></i></a>
+  <a href="#shoe"><span class="mono">360° spin</span><i></i></a>
+  <a href="#above"><span class="mono">From above</span><i></i></a>
+  <a href="#colours"><span class="mono">The originals</span><i></i></a>
+  <a href="#archive"><span class="mono">Archive</span><i></i></a>
+</nav>
+<div id="veil" aria-hidden="true"></div>
 
 <main>
 
@@ -126,7 +136,7 @@
 
       <div class="chap hero l" data-a="-.07">
         <div class="t">
-          <p class="mono">Retro High OG — Yellow Ochre</p>
+          <p class="mono">Retro High OG — <span id="cwHero">Palomino</span></p>
           <h1><span class="wide">Air Jordan</span><span class="serif no1">No.&nbsp;1</span></h1>
         </div>
       </div>
@@ -171,7 +181,7 @@
         <p class="body">The winged basketball, stitched at the ankle. The emblem that said this was more than a Nike.</p>
       </div>
 
-      <p class="angle mono"><span>Rotation</span> <b id="deg">000</b>°</p>
+      <p class="angle mono"><span>Rotation</span> <b id="deg">000</b>° <span class="cw-sep">/</span> <b id="cw">Palomino</b></p>
     </div>
   </section>
 
@@ -341,6 +351,6 @@
 <!-- hover reveal: the photo behind the Air Jordan outline, and the next colourway on the shoes -->
 <canvas id="liq" aria-hidden="true"></canvas>
 
-<script src="js/main.js?v=10"></script>
+<script src="js/main.js?v=12"></script>
 </body>
 </html>

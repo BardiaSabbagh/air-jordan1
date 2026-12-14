@@ -23,16 +23,29 @@
    *     img01–img36 are a full 10° turn. We start on frame 04
    *     (a three-quarter view) and loop round to frame 03.
    * ------------------------------------------------------------------ */
-  const FRAME_DIR = 'assets/shoe/yellow-ochre/';
   const N = 36, START = 4;
   const order = Array.from({ length: N }, (_, i) => ((START - 1 + i) % N) + 1);
-  const frames = new Array(N).fill(null);
+  // The turn is split into five equal parts, one colourway each. This order is the one where
+  // every shoe has all of its own photos (plus the overlap it shares with its neighbours while
+  // the colours change over): none of the missing frames ever falls inside a shoe's part.
+  const SPIN = ['palomino', 'black-toe', 'washed-black', 'hyper-royal', 'yellow-ochre'];
+  const SPIN_NAMES = ['Palomino', 'Black Toe Reimagined', 'Washed Black', 'Hyper Royal Smoke Grey', 'Yellow Ochre'];
+  const SEG = (N - 1) / SPIN.length;                   // 7 frames per colourway
+  const XF = 1;                                        // the change-over spans ±1 frame around each boundary
+  const frames = SPIN.map(() => new Array(N).fill(null));
+  const jobs = [];
+  SPIN.forEach((key, k) => {
+    const lo = Math.max(0, Math.floor(k * SEG - XF)), hi = Math.min(N - 1, Math.ceil((k + 1) * SEG + XF) + 1);
+    for (let i = lo; i <= hi; i++) jobs.push({ k, i, src: `assets/shoe/${key}/img${String(order[i]).padStart(2, '0')}.jpg` });
+  });
+  jobs.sort((a, b) => a.i - b.i);                      // load in the order the spin shows them
+  const TOTAL = jobs.length;
   let loaded = 0;
   const loadbar = $('#loadbar');
 
   // Silhouette of every frame: the shoe's left/right edge on each of PR rows (0–1 of the width).
   // The achievements read this to curve around the shoe as it actually turns.
-  const PR = 96, profiles = new Array(N).fill(null);
+  const PR = 96, profiles = [];
   const pc = document.createElement('canvas'); pc.width = 160; pc.height = PR;
   const pctx = pc.getContext('2d', { willReadFrequently: true });
   function profile(img) {
@@ -71,18 +84,18 @@
     if (typeof measureAch === 'function' && ach) measureAch();
   }
 
-  order.forEach((n, i) => {
+  jobs.forEach(({ k, i, src }) => {
     const img = new Image();
     img.decoding = 'async';
     img.onload = img.onerror = () => {
       loaded++;
-      loadbar.style.transform = `scaleX(${loaded / N})`;
-      frames[i] = img.naturalWidth ? img : null;
-      if (frames[i]) profiles[i] = profile(img);
+      loadbar.style.transform = `scaleX(${loaded / TOTAL})`;
+      frames[k][i] = img.naturalWidth ? img : null;
+      if (frames[k][i]) { const p = profile(img); if (p) profiles.push(p); }
       buildUnion();
-      if (loaded === N) loadbar.style.opacity = 0;
+      if (loaded === TOTAL) loadbar.style.opacity = 0;
     };
-    img.src = `${FRAME_DIR}img${String(n).padStart(2, '0')}.jpg`;
+    img.src = src;
   });
 
   /* ------------------------------------------------------------------ *
@@ -125,6 +138,7 @@
     swoosh.style.strokeDashoffset = '0';
     introDone = true;
     unlock();
+    document.documentElement.classList.add('rail-on');
     window.scrollTo(0, 0);
     hint.style.opacity = 1;
   }
@@ -203,14 +217,38 @@
     lastKey = '';
   }
 
-  function nearestFrame(i) {
-    if (frames[i]) return frames[i];
+  function nearestFrame(k, i) {
+    const fr = frames[k];
+    if (fr[i]) return fr[i];
     for (let d = 1; d < N; d++) {
-      if (frames[(i + d) % N]) return frames[(i + d) % N];
-      if (frames[(i - d + N) % N]) return frames[(i - d + N) % N];
+      if (i + d < N && fr[i + d]) return fr[i + d];
+      if (i - d >= 0 && fr[i - d]) return fr[i - d];
     }
     return null;
   }
+
+  // one colourway at this point of the turn, into a 2D context
+  function drawLayer(c, k, i0, i1, b) {
+    const A = nearestFrame(k, i0), B = nearestFrame(k, i1);
+    c.globalAlpha = 1;
+    c.fillStyle = '#fff';
+    c.fillRect(0, 0, cw, ch);
+    if (A) c.drawImage(A, 0, 0, cw, ch);
+    if (B && b > .01 && i1 !== i0) { c.globalAlpha = b; c.drawImage(B, 0, 0, cw, ch); c.globalAlpha = 1; }
+  }
+
+  // Which colourway(s) show at frame position f: the current one, and while the turn is
+  // within XF frames of a boundary, the next one with how far the change-over has got (0–1).
+  function colourAt(f) {
+    const m = Math.round(f / SEG);
+    if (m > 0 && m < SPIN.length && Math.abs(f - m * SEG) < XF) return { a: m - 1, b: m, w: smooth(map(f, m * SEG - XF, m * SEG + XF)) };
+    return { a: clamp(Math.floor(f / SEG), 0, SPIN.length - 1), b: -1, w: 0 };
+  }
+
+  // the incoming colourway is painted on a second canvas, then wiped across the old one
+  const off = document.createElement('canvas'), octx = off.getContext('2d');
+  const cwEl = $('#cw'), cwHero = $('#cwHero');
+  let cwShown = -1;
 
   // Short eased cross-dissolve between neighbouring photographs. The window is narrow
   // (30–70% of each step) so the shoe stays crisp but never pops.
@@ -218,15 +256,29 @@
     const f = clamp(rot, 0, 1) * (N - 1);
     const i0 = Math.min(Math.floor(f), N - 1), i1 = Math.min(i0 + 1, N - 1);
     const b = smooth(map(f - i0, .3, .7));
-    const key = i0 + ':' + b.toFixed(2) + ':' + loaded + ':' + cw;
+    const col = colourAt(f);
+    const now = col.w > .5 ? col.b : col.a;
+    if (now !== cwShown) {
+      cwShown = now;
+      if (cwEl) cwEl.textContent = SPIN_NAMES[now];
+      if (cwHero) cwHero.textContent = SPIN_NAMES[now];
+    }
+    const key = i0 + ':' + b.toFixed(2) + ':' + col.a + ':' + col.w.toFixed(3) + ':' + loaded + ':' + cw;
     if (key === lastKey) return;
     lastKey = key;
-    const A = nearestFrame(i0), B = nearestFrame(i1);
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, cw, ch);
-    if (A) ctx.drawImage(A, 0, 0, cw, ch);
-    if (B && b > .01 && i1 !== i0) { ctx.globalAlpha = b; ctx.drawImage(B, 0, 0, cw, ch); ctx.globalAlpha = 1; }
+    drawLayer(ctx, col.a, i0, i1, b);
+    if (col.w > .001) {
+      if (off.width !== cw || off.height !== ch) { off.width = cw; off.height = ch; }
+      drawLayer(octx, col.b, i0, i1, b);
+      // soft vertical edge travelling left → right: new colour on the left, old on the right
+      const S = .12, e = lerp(-S, 1 + S, col.w);
+      const g = octx.createLinearGradient((e - S) * cw, 0, (e + S) * cw, 0);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      octx.globalCompositeOperation = 'destination-in';
+      octx.fillStyle = g; octx.fillRect(0, 0, cw, ch);
+      octx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(off, 0, 0);
+    }
     // lift the photo's off-white backdrop to the page white (replaces a CSS filter, which would
     // re-filter the whole canvas on every frame on phones)
     ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgb(3,3,3)'; ctx.fillRect(0, 0, cw, ch);
@@ -620,6 +672,73 @@
     return { frame };
   })();
 
+  /* --- section rail: jump straight to a part of the page ---------------- */
+  // A short white veil covers the jump, and the smoothed scroll and spin snap to the new
+  // spot instead of racing through every section in between.
+  const railLinks = $$('#rail a').map(a => ({ a, k: a.getAttribute('href').slice(1) }));
+  const veil = $('#veil');
+  // how far into each pinned section to land, so its opening content is already on screen
+  const LAND = { intro: 0, shoe: 0, above: .14, colours: 0, archive: .08 };
+  let snap = false, railOn = '', jumping = false;
+  railLinks.forEach(({ a, k }) => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (!introDone || jumping || !geo[k]) return;
+    jumping = true;
+    veil.classList.add('on');
+    setTimeout(() => {
+      window.scrollTo(0, geo[k].top + (LAND[k] || 0) * Math.max(0, geo[k].h - innerHeight));
+      snap = true;
+      setTimeout(() => { veil.classList.remove('on'); jumping = false; }, 60);
+    }, reduce ? 0 : 230);
+  }));
+  function updateRail() {
+    const y = sy + innerHeight * .5;
+    let cur = railLinks[0].k;
+    for (const { k } of railLinks) if (geo[k] && y >= geo[k].top) cur = k;
+    if (cur === railOn) return;
+    railOn = cur;
+    railLinks.forEach(({ a, k }) => { a.classList.toggle('on', k === cur); if (k === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+
+  /* --- spin: never come to rest on a blended picture ------------------- */
+  // Between two photos (and while one colourway wipes into the next) the shoe is drawn as two
+  // pictures at once. That is what makes the turn smooth, but it should never be where the
+  // spin stops: when scrolling settles there, the page carries on a little in the same
+  // direction to the next clean photo. The page's own easing turns that nudge into a glide.
+  let lastY = getY(), dir = 1, settleT = 0, touching = false;
+  const SNAP_MS = 160, TOL = .03;
+  const spinSpan = () => Math.max(1, geo.shoe.h - innerHeight);
+  const yToF = y => map(clamp((y - geo.shoe.top) / spinSpan()), .015, .975) * (N - 1);
+  const fToY = f => geo.shoe.top + (.015 + (f / (N - 1)) * .96) * spinSpan();
+  function cleanF(f) {
+    if (f <= 0 || f >= N - 1) return null;
+    // inside a colour change-over → its edge, in the scroll direction
+    const m = Math.round(f / SEG);
+    if (m > 0 && m < SPIN.length && Math.abs(f - m * SEG) < XF - TOL)
+      return dir > 0 ? m * SEG + XF + TOL : m * SEG - XF - TOL;
+    // between two photos → the next whole photo, in the scroll direction
+    const fr = f - Math.floor(f);
+    if (fr > .3 + TOL && fr < .7 - TOL) return dir > 0 ? Math.ceil(f) : Math.floor(f);
+    return null;
+  }
+  function settle() {
+    if (touching || jumping || !introDone || !geo.shoe) return;
+    const y = getY();
+    if (y <= geo.shoe.top || y >= geo.shoe.top + spinSpan()) return;
+    const f = cleanF(yToF(y));
+    if (f !== null) window.scrollTo(0, Math.round(fToY(f)));
+  }
+  addEventListener('scroll', () => {
+    const y = getY();
+    if (y !== lastY) dir = y > lastY ? 1 : -1;
+    lastY = y;
+    clearTimeout(settleT); settleT = setTimeout(settle, SNAP_MS);
+  }, { passive: true });
+  // a finger still on the screen is holding the spin there on purpose: wait until it lifts
+  addEventListener('touchstart', () => { touching = true; clearTimeout(settleT); }, { passive: true });
+  addEventListener('touchend', () => { touching = false; clearTimeout(settleT); settleT = setTimeout(settle, SNAP_MS); }, { passive: true });
+  addEventListener('touchcancel', () => { touching = false; }, { passive: true });
+
   /* --- main loop ------------------------------------------------------ */
   const bar = $('#progress i');
   let sy = 0, rotS = 0, last = performance.now();
@@ -634,7 +753,7 @@
     const dt = clamp((now - last) / 1000, 0, .05); last = now; ach.dt = dt;
     const target = getY();
     sy += (target - sy) * (reduce ? 1 : damp(.1, dt));
-    if (!Number.isFinite(sy) || Math.abs(target - sy) < .05) sy = target;
+    if (snap || !Number.isFinite(sy) || Math.abs(target - sy) < .05) sy = target;
 
     // Only sections on (or just off) screen are updated. Each gets one last update as it leaves,
     // so it settles in its final state (progress is clamped at 0 / 1) instead of freezing mid-way.
@@ -647,7 +766,8 @@
     // so the shoe glides through the frames instead of stepping with the wheel.
     const rotTarget = map(prog('shoe', sy), .015, .975);
     rotS += (rotTarget - rotS) * (reduce ? 1 : damp(.07, dt));
-    if (!Number.isFinite(rotS) || Math.abs(rotTarget - rotS) < .0002) rotS = rotTarget;
+    if (snap || !Number.isFinite(rotS) || Math.abs(rotTarget - rotS) < .0002) rotS = rotTarget;
+    snap = false;
     run('shoe', () => updateShoe(rotS, geo.shoe.top - sy));
 
     run('above', () => updateAbove(prog('above', sy)));
@@ -657,6 +777,7 @@
 
     const total = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleY(${total > 0 ? clamp(sy / total) : 0})`;
+    updateRail();
   }
 
   function onResize() { sizeCanvas(); measure(); }
