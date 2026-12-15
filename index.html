@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Syne:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=25">
 </head>
 <body>
 
@@ -60,6 +60,7 @@
   <!-- 00b · MOMENTS: overlapping photo wall, rises as the Air Jordan logo leaves -->
   <section id="wall" aria-labelledby="wallH">
     <h2 class="vh" id="wallH">Michael Jordan, in moments</h2>
+    <p class="w-tip serif">Tap any picture <em>to see all of it.</em></p>
     <div class="w-pile" id="wPile">
       <button type="button" style="--x:-2;--y:40.3;--w:21.2;--o:0;--mx:-2;--my:55.1;--mw:39.5;--mo:0;--r:-2.3deg"><img loading="lazy" decoding="async" width="820" height="1018" src="assets/wall/w01.jpg" alt="Michael Jordan with a cigar, showing his championship rings"></button>
       <button type="button" style="--x:-2;--y:23.7;--w:23.8;--o:0;--mx:57.6;--my:15.2;--mw:44.4;--mo:1;--r:0.8deg"><img loading="lazy" decoding="async" width="820" height="819" src="assets/wall/w02.jpg" alt="Michael Jordan surrounded by cameras"></button>
@@ -84,7 +85,7 @@
       <button type="button" style="--x:35.9;--y:63.5;--w:20.4;--o:0.451;--mx:28.7;--my:23.2;--mw:38;--mo:0.463;--r:0.6deg"><img loading="lazy" decoding="async" width="549" height="1023" src="assets/wall/w21.jpg" alt="Michael Jordan going up to dunk, seen from above the rim"></button>
       <button type="button" style="--x:78;--y:49.7;--w:23.9;--o:1;--mx:34.5;--my:61.9;--mw:44.5;--mo:0.621;--r:1.6deg"><img loading="lazy" decoding="async" width="820" height="1224" src="assets/wall/w22.jpg" alt="Michael Jordan lining up a shot in red"></button>
     </div>
-    <p class="cue" data-cue="wall"><i></i><span class="m">Hover a photo to bring it forward in colour</span><span class="t">Tap a photo to bring it forward in colour</span></p>
+    <p class="cue" data-cue="wall"><i></i><span class="m">Hover a photo to bring it forward in colour</span><span class="t">Tap any picture to see all of it</span></p>
   </section>
 
   <!-- 01 · 360° SHOE ---------------------------------------------------- -->
@@ -384,6 +385,6 @@
 <!-- hover reveal: the photo behind the Air Jordan outline, and the next colourway on the shoes -->
 <canvas id="liq" aria-hidden="true"></canvas>
 
-<script src="js/main.js?v=22"></script>
+<script src="js/main.js?v=23"></script>
 </body>
 </html>

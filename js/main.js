@@ -762,7 +762,9 @@
   // A short white veil covers the jump, and the smoothed scroll and spin snap to the new
   // spot instead of racing through every section in between.
   const railLinks = $$('#rail a').map(a => ({ a, k: a.getAttribute('href').slice(1) }));
-  const veil = $('#veil');
+  const veil = $('#veil'), rail = $('#rail');
+  const noHover = matchMedia('(hover: none)');
+  let toldT = 0;
   // how far into each pinned section to land, so its opening content is already on screen
   const LAND = { intro: 0, wall: 0, shoe: 0, above: .14, colours: 0, archive: .08 };
   let snap = false, railOn = '', jumping = false;
@@ -770,10 +772,15 @@
     e.preventDefault();
     if (!introDone || jumping || !geo[k]) return;
     jumping = true;
+    if (noHover.matches) a.blur();
     veil.classList.add('on');
     setTimeout(() => {
-      window.scrollTo(0, geo[k].top + (LAND[k] || 0) * Math.max(0, geo[k].h - innerHeight));
+      // phones have a line of text above the photo wall: land so that it shows
+      const back = k === 'wall' && noHover.matches ? innerHeight * .3 : 0;
+      window.scrollTo(0, geo[k].top - back + (LAND[k] || 0) * Math.max(0, geo[k].h - innerHeight));
       snap = true;
+      // phones have no hover, so the name of the section shows for a moment after a tap, then goes
+      if (noHover.matches) { rail.classList.add('told'); clearTimeout(toldT); toldT = setTimeout(() => rail.classList.remove('told'), 1600); }
       setTimeout(() => { veil.classList.remove('on'); jumping = false; }, 60);
     }, reduce ? 0 : 230);
   }));
@@ -822,6 +829,7 @@
   }, { passive: true });
   // a finger still on the screen is holding the spin there on purpose: wait until it lifts
   addEventListener('touchstart', () => { touching = true; clearTimeout(settleT); }, { passive: true });
+  addEventListener('touchmove', () => { if (rail.classList.contains('told')) rail.classList.remove('told'); }, { passive: true });
   addEventListener('touchend', () => { touching = false; clearTimeout(settleT); settleT = setTimeout(settle, SNAP_MS); }, { passive: true });
   addEventListener('touchcancel', () => { touching = false; }, { passive: true });
 
@@ -847,7 +855,7 @@
     const run = (k, fn) => { const on = near(k); if (on || live[k]) fn(); live[k] = on; };
 
     run('intro', () => updateIntro(prog('intro', sy)));
-    const wc = sy > geo.wall.top - innerHeight * .65 ? '1' : '0';          // its hint waits for the photos
+    const wc = sy > geo.wall.top + innerHeight * (noHover.matches ? .1 : -.65) ? '1' : '0';   // its hint waits for the photos (phones: until the line above them has gone)
     if (cues.wall.style.opacity !== wc) cues.wall.style.opacity = wc;
 
     // The rotation gets its own, softer inertia on top of the smoothed scroll,

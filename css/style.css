@@ -42,11 +42,22 @@ html.rail-on #rail{opacity:1;pointer-events:auto}
 #rail i{display:block;width:7px;height:7px;border-radius:50%;border:1px solid #fff;flex:none;transition:transform .3s,background .3s}
 #rail a.on i{background:#fff;transform:scale(1.35)}
 #rail span{white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;pointer-events:none}
-#rail a:hover span,#rail a:focus-visible span{opacity:1;transform:none}
-#rail:hover a.on span{opacity:1;transform:none}
+/* hover only where there is a real mouse: phones leave :hover stuck on the last thing touched */
+@media (hover:hover){
+  #rail a:hover span,#rail a:focus-visible span{opacity:1;transform:none}
+  #rail:hover a.on span{opacity:1;transform:none}
+}
 #rail a:focus-visible{outline:none}
 #rail a:focus-visible i{outline:1.5px solid #fff;outline-offset:3px}
-@media (hover:none){#rail{right:6px;gap:0}#rail a{height:30px;padding-left:14px}#rail i{width:6px;height:6px}}
+@media (hover:none){
+  /* no blend mode on phones (they can leave old dots and names painted): black dots with a white rim instead */
+  #rail{right:6px;gap:0;mix-blend-mode:normal}
+  #rail a{height:30px;padding-left:14px}
+  #rail i{width:7px;height:7px;border:0;background:#fff;box-shadow:0 0 0 1px var(--ink),0 0 0 2.5px rgba(255,255,255,.85)}
+  #rail a.on i{background:var(--ink)}
+  #rail span{background:#fff;color:var(--ink);padding:3px 6px}
+  #rail.told a.on span{opacity:1;transform:none}
+}
 #veil{position:fixed;inset:0;background:#fff;z-index:55;opacity:0;pointer-events:none;transition:opacity .22s ease}
 #veil.on{opacity:1}
 
@@ -83,6 +94,12 @@ html.rail-intro #rail span{opacity:1;transform:none}
 @media (hover:hover){
   #wall button:hover{transform:scale(var(--up,1.4))}
   #wall button:hover img{filter:none}
+}
+
+/* phones: a line above the photo wall */
+.w-tip{display:none}
+@media (hover:none){
+  .w-tip{display:block;position:absolute;left:8vw;right:8vw;bottom:calc(100% + 26px);text-align:center;font-size:clamp(25px,7.2vw,38px);line-height:1.08}
 }
 
 /* pinned sections */
@@ -250,12 +267,17 @@ footer .mono{color:var(--mute);margin-bottom:8px}
 
 @media (max-width:700px){
   .a-head{flex-direction:column;gap:6px}
-  .a-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);top:15vh;column-gap:5vw;row-gap:2vh}
+  .a-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));top:calc(4.5vh + 58px);bottom:1.5vh;column-gap:5vw;row-gap:1.5vh;
+    /* one row of the screen that is really visible (--vh leaves out the browser bar), and the room its caption needs */
+    --row:calc((var(--vh) - 9vh - 58px) / 3);--cap:74px}
   .item{flex-direction:column;gap:8px}
-  .item > figure{width:min(100%,calc(20vh * var(--arn)))}
+  .item > figure{width:min(100%,calc((var(--row) - var(--cap)) * var(--arn)))}
   .item .cap p{font-size:15px;margin-bottom:4px}
   .item .cap .mono{margin-bottom:4px;font-size:9px}
   .item .cap small{display:none}
   .ring .mono{margin:6px 0 3px;font-size:9px}
   .ring .serif{font-size:13.5px}
 }
+/* short phones: drop the smallest caption line so the photos keep their size */
+@media (max-width:700px) and (max-height:640px){.a-grid{--cap:58px}.item .cap small.mono{display:none}}
+@media (max-width:340px){.a-grid{--cap:74px}}
