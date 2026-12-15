@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Syne:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 
@@ -17,6 +17,7 @@
 <!-- section rail: one click to any part of the page -->
 <nav id="rail" aria-label="Sections">
   <a href="#intro"><span class="mono">Intro</span><i></i></a>
+  <a href="#wall"><span class="mono">Moments</span><i></i></a>
   <a href="#shoe"><span class="mono">360° spin</span><i></i></a>
   <a href="#above"><span class="mono">From above</span><i></i></a>
   <a href="#colours"><span class="mono">The originals</span><i></i></a>
@@ -50,9 +51,40 @@
         <text id="jtext" x="478" y="1017" text-anchor="middle">AIR JORDAN</text>
       </svg>
 
+      <p class="cue" data-cue="jordan"><i></i><span class="m">Hover the logo to see the photo behind it</span><span class="t">Touch and hold the logo to see the photo behind it</span></p>
       <p class="hint mono" id="hint"><span>Scroll</span><i></i></p>
       <div class="load" aria-hidden="true"><i id="loadbar"></i></div>
     </div>
+  </section>
+
+  <!-- 00b · MOMENTS: overlapping photo wall, rises as the Air Jordan logo leaves -->
+  <section id="wall" aria-labelledby="wallH">
+    <h2 class="vh" id="wallH">Michael Jordan, in moments</h2>
+    <div class="w-pile" id="wPile">
+      <button type="button" style="--x:-2;--y:40.3;--w:21.2;--o:0;--mx:-2;--my:55.1;--mw:39.5;--mo:0;--r:-2.3deg"><img loading="lazy" decoding="async" width="820" height="1018" src="assets/wall/w01.jpg" alt="Michael Jordan with a cigar, showing his championship rings"></button>
+      <button type="button" style="--x:-2;--y:23.7;--w:23.8;--o:0;--mx:57.6;--my:15.2;--mw:44.4;--mo:1;--r:0.8deg"><img loading="lazy" decoding="async" width="820" height="819" src="assets/wall/w02.jpg" alt="Michael Jordan surrounded by cameras"></button>
+      <button type="button" style="--x:50.9;--y:0;--w:21.4;--o:0.647;--mx:-1.4;--my:64.1;--mw:39.8;--mo:0;--r:0.7deg"><img loading="lazy" decoding="async" width="800" height="1209" src="assets/wall/w03.jpg" alt="Michael Jordan shooting over a defender"></button>
+      <button type="button" style="--x:-2;--y:62.7;--w:19.4;--o:0;--mx:-1.7;--my:79;--mw:36.2;--mo:0;--r:-2.6deg"><img loading="lazy" decoding="async" width="594" height="1188" src="assets/wall/w04.jpg" alt="Michael Jordan looking over his shoulder in a red 23 jersey"></button>
+      <button type="button" style="--x:-2;--y:0;--w:21.2;--o:0;--mx:62.6;--my:28.1;--mw:39.4;--mo:1;--r:3.2deg"><img loading="lazy" decoding="async" width="820" height="1179" src="assets/wall/w05.jpg" alt="Michael Jordan flying toward the rim"></button>
+      <button type="button" style="--x:17.7;--y:41.9;--w:20.6;--o:0.223;--mx:12.9;--my:81;--mw:38.4;--mo:0.209;--r:-1.3deg"><img loading="lazy" decoding="async" width="456" height="612" src="assets/wall/w06.jpg" alt="Michael Jordan kissing the championship trophy"></button>
+      <button type="button" style="--x:12.7;--y:0;--w:18.1;--o:0.155;--mx:-1.1;--my:0;--mw:33.8;--mo:0;--r:0.3deg"><img loading="lazy" decoding="async" width="731" height="1300" src="assets/wall/w07.jpg" alt="Michael Jordan shooting, seen from behind"></button>
+      <button type="button" style="--x:54.1;--y:64.4;--w:21;--o:0.686;--mx:33.2;--my:80;--mw:39.2;--mo:0.546;--r:0.7deg"><img loading="lazy" decoding="async" width="683" height="1200" src="assets/wall/w08.jpg" alt="Michael Jordan releasing a shot, seen from behind"></button>
+      <button type="button" style="--x:30.5;--y:0.1;--w:22.9;--o:0.396;--mx:59.2;--my:0;--mw:42.8;--mo:1;--r:-0.4deg"><img loading="lazy" decoding="async" width="736" height="1093" src="assets/wall/w09.jpg" alt="Michael Jordan holding the trophy under the 1992 scoreboard"></button>
+      <button type="button" style="--x:64.6;--y:0;--w:20.3;--o:0.81;--mx:30.1;--my:0;--mw:37.8;--mo:0.485;--r:2.3deg"><img loading="lazy" decoding="async" width="731" height="1300" src="assets/wall/w10.jpg" alt="Michael Jordan hanging on the rim after a dunk"></button>
+      <button type="button" style="--x:67.7;--y:26.3;--w:34.3;--o:1;--mx:38.1;--my:38.5;--mw:63.9;--mo:1;--r:-2.8deg"><img loading="lazy" decoding="async" width="820" height="601" src="assets/wall/w11.jpg" alt="Michael Jordan hugging the trophy"></button>
+      <button type="button" style="--x:73.5;--y:67.5;--w:27;--o:1;--mx:51.6;--my:52;--mw:50.4;--mo:1;--r:0deg"><img loading="lazy" decoding="async" width="820" height="1025" src="assets/wall/w12.jpg" alt="Michael Jordan in the locker room with a cigar, holding up his hand"></button>
+      <button type="button" style="--x:63.6;--y:42.8;--w:18.3;--o:0.779;--mx:-2;--my:37.4;--mw:34.2;--mo:0;--r:-0.8deg"><img loading="lazy" decoding="async" width="734" height="1300" src="assets/wall/w13.jpg" alt="Michael Jordan rising for a two-handed dunk"></button>
+      <button type="button" style="--x:9.8;--y:63.4;--w:22.3;--o:0.126;--mx:57.8;--my:79.4;--mw:41.6;--mo:0.99;--r:2.5deg"><img loading="lazy" decoding="async" width="675" height="1152" src="assets/wall/w14.jpg" alt="Michael Jordan walking away from the camera, number 23"></button>
+      <button type="button" style="--x:80.7;--y:0;--w:21.3;--o:1;--mx:22.9;--my:9.8;--mw:39.8;--mo:0.379;--r:1.8deg"><img loading="lazy" decoding="async" width="640" height="894" src="assets/wall/w15.jpg" alt="Michael Jordan shrugging in a white Bulls uniform"></button>
+      <button type="button" style="--x:21.1;--y:13.4;--w:18.7;--o:0.259;--mx:32.1;--my:50.3;--mw:34.8;--mo:0.492;--r:-1.4deg"><img loading="lazy" decoding="async" width="720" height="1280" src="assets/wall/w16.jpg" alt="Michael Jordan driving low with the ball"></button>
+      <button type="button" style="--x:50;--y:31.1;--w:19.9;--o:0.625;--mx:0.2;--my:12.8;--mw:37.1;--mo:0.003;--r:0.5deg"><img loading="lazy" decoding="async" width="603" height="1080" src="assets/wall/w17.jpg" alt="Michael Jordan stretching on the floor, blowing a bubble"></button>
+      <button type="button" style="--x:32.6;--y:27.3;--w:22.4;--o:0.419;--mx:-1.3;--my:23.8;--mw:41.7;--mo:0;--r:2.4deg"><img loading="lazy" decoding="async" width="820" height="1011" src="assets/wall/w18.jpg" alt="Michael Jordan in mid-air with the ball raised high"></button>
+      <button type="button" style="--x:22.5;--y:65.5;--w:23.9;--o:0.295;--mx:56;--my:68.6;--mw:44.6;--mo:1;--r:-0.8deg"><img loading="lazy" decoding="async" width="500" height="750" src="assets/wall/w19.jpg" alt="Michael Jordan gliding through the air, ball held out"></button>
+      <button type="button" style="--x:37;--y:48.5;--w:22.5;--o:0.478;--mx:22;--my:34.2;--mw:42;--mo:0.38;--r:2.9deg"><img loading="lazy" decoding="async" width="820" height="1209" src="assets/wall/w20.jpg" alt="Michael Jordan holding the trophy in the locker room"></button>
+      <button type="button" style="--x:35.9;--y:63.5;--w:20.4;--o:0.451;--mx:28.7;--my:23.2;--mw:38;--mo:0.463;--r:0.6deg"><img loading="lazy" decoding="async" width="549" height="1023" src="assets/wall/w21.jpg" alt="Michael Jordan going up to dunk, seen from above the rim"></button>
+      <button type="button" style="--x:78;--y:49.7;--w:23.9;--o:1;--mx:34.5;--my:61.9;--mw:44.5;--mo:0.621;--r:1.6deg"><img loading="lazy" decoding="async" width="820" height="1224" src="assets/wall/w22.jpg" alt="Michael Jordan lining up a shot in red"></button>
+    </div>
+    <p class="cue" data-cue="wall"><i></i><span class="m">Hover a photo to bring it forward in colour</span><span class="t">Tap a photo to bring it forward in colour</span></p>
   </section>
 
   <!-- 01 · 360° SHOE ---------------------------------------------------- -->
@@ -188,7 +220,7 @@
   <!-- 02 · FROM ABOVE / THE PAIR (with colourway switcher) --------------- -->
   <section id="above" class="pin" style="--h:420">
     <div class="stage">
-      <div class="above-img" id="aboveImg" data-hover title="Click to switch to the next colourway">
+      <div class="above-img" id="aboveImg">
         <div class="ph" id="phTop">
           <img data-k="yellow-ochre" class="on" src="assets/shoe/yellow-ochre/top-view.jpg" alt="Air Jordan 1 Yellow Ochre seen from above">
           <img data-k="washed-black" data-src="assets/shoe/washed-black/top-view.jpg" alt="Air Jordan 1 Washed Black seen from above">
@@ -204,6 +236,7 @@
           <img data-k="palomino" data-src="assets/shoe/palomino/pair-view.jpg" alt="Air Jordan 1 Palomino pair, three-quarter view">
         </div>
       </div>
+      <p class="cue" data-cue="above"><i></i><span class="m">Hover the shoe to preview the next colour, click to switch</span><span class="t">Hold the shoe for the next colour, tap to switch</span></p>
       <div class="above-t a1" id="aboveA">
         <p class="mono">06 — From above</p>
         <h2 class="wide">Laces.<br>Collar.<br>Line.</h2>
@@ -222,7 +255,6 @@
           <li><button type="button" data-k="hyper-royal" aria-pressed="false" style="--c1:#51739A;--c2:#B9BBC0"><i></i><span>Hyper Royal Smoke Grey</span></button></li>
           <li><button type="button" data-k="palomino" aria-pressed="false" style="--c1:#6E5039;--c2:#1d1d1d"><i></i><span>Palomino</span></button></li>
         </ul>
-        <p class="mono sw-tip">Hover the shoe to preview the next colour · click to switch</p>
       </div>
     </div>
   </section>
@@ -233,6 +265,7 @@
       <header>
         <p class="mono">08 — The originals</p>
         <h2 class="serif">Five colours <em>that started it.</em></h2>
+        <p class="cue c-cue" data-cue="og"><i></i><span class="m">Hover a name or the shoe, click the shoe for the next one</span><span class="t">Hold a shoe to preview the next colour</span></p>
       </header>
       <ol class="c-list" id="cList">
         <li data-k="chicago">
@@ -351,6 +384,6 @@
 <!-- hover reveal: the photo behind the Air Jordan outline, and the next colourway on the shoes -->
 <canvas id="liq" aria-hidden="true"></canvas>
 
-<script src="js/main.js?v=12"></script>
+<script src="js/main.js?v=22"></script>
 </body>
 </html>

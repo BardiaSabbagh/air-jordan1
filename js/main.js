@@ -138,7 +138,8 @@
     swoosh.style.strokeDashoffset = '0';
     introDone = true;
     unlock();
-    document.documentElement.classList.add('rail-on');
+    document.documentElement.classList.add('rail-on', 'rail-intro');
+    setTimeout(() => document.documentElement.classList.remove('rail-intro'), 3200);
     window.scrollTo(0, 0);
     hint.style.opacity = 1;
   }
@@ -147,7 +148,7 @@
   /* ------------------------------------------------------------------ *
    * 3 · Geometry
    * ------------------------------------------------------------------ */
-  const secs = { intro: $('#intro'), shoe: $('#shoe'), above: $('#above'), colours: $('#colours'), archive: $('#archive') };
+  const secs = { intro: $('#intro'), wall: $('#wall'), shoe: $('#shoe'), above: $('#above'), colours: $('#colours'), archive: $('#archive') };
   const geo = {};
   // Document position from layout offsets: independent of which element is scrolling
   const docTop = el => { let t = 0; for (; el; el = el.offsetParent) t += el.offsetTop; return t; };
@@ -174,6 +175,11 @@
   const jumpLen = jumpman.getTotalLength();
   const revealOn = { jordan: false, above: 0, cross: 0 };
 
+  // hints: each one leaves once the visitor has tried what it describes
+  const cues = {};
+  $$('.cue').forEach(el => { cues[el.dataset.cue] = el; });
+  function tried(k) { const el = cues[k]; if (el && !el.classList.contains('done')) el.classList.add('done'); }
+
   function updateIntro(p) {
     // swoosh climbs out of frame first (0 → .22)
     const n = easeIO(map(p, 0, .22));
@@ -197,7 +203,8 @@
     const j = easeIO(map(p, .66, .9));
     jordan.style.transform = `translate(-50%, calc(-50% - ${j * 95}vh))`;
     // the photo reveal opens only once the figure is drawn, and not while it leaves
-    revealOn.jordan = jVis && q > .55 && j < .25;
+    revealOn.jordan = jVis && q > .55 && j < .15;
+    cues.jordan.style.opacity = jVis ? smooth(map(q, .6, .9)) * (1 - map(j, 0, .05)) : 0;
 
     hint.style.opacity = introDone && p < .02 ? 1 : 0;
   }
@@ -445,6 +452,7 @@
     // reveal only while one view is fully settled (no mid-crossfade ghosts)
     revealOn.above = p > 0 && p < 1 ? grow * (1 - smooth(map(Math.abs(cross - .5), .5, .38))) * (1 - map(p, .97, 1)) : 0;
     revealOn.cross = cross;
+    cues.above.style.opacity = revealOn.above > .6 && p < .9 ? map(p, .2, .28) : 0;
 
     const ain = easeOut(map(p, .1, .24)), aout = map(p, .4, .5);
     aA.style.opacity = ain * (1 - aout);
@@ -549,16 +557,50 @@
     aHead2.style.opacity = h;
   }
 
+  /* --- moments: photo wall ---------------------------------------------- *
+   * Mouse: plain CSS :hover. Touch: a tap brings a photo forward, a second tap
+   * (or a tap anywhere else) puts it back.
+   * -------------------------------------------------------------------- */
+  {
+    const shots = $$('#wPile button');
+    let byTouch = false;
+    // A photo that is picked up becomes the top of the pile and stays there. It never drops back
+    // under its neighbours, so they cannot pop up over it while it shrinks.
+    let topZ = 0;
+    const lift = s => { if (+s.style.zIndex !== topZ || !topZ) s.style.zIndex = ++topZ; };
+    addEventListener('pointerdown', e => {
+      byTouch = e.pointerType !== 'mouse';
+    }, { passive: true, capture: true });
+    document.addEventListener('click', e => {
+      const b = e.target.closest ? e.target.closest('#wPile button') : null;
+      shots.forEach(s => s.classList.toggle('on', s === b && byTouch && !s.classList.contains('on')));
+      if (b) { lift(b); tried('wall'); if (byTouch) b.blur(); }
+    });
+    // a short dwell, not a pointer that merely passes by while scrolling
+    let dwell = 0;
+    shots.forEach(s => {
+      s.addEventListener('focus', () => { if (s.matches(':focus-visible')) lift(s); });
+      s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { lift(s); clearTimeout(dwell); dwell = setTimeout(() => tried('wall'), 900); } });
+      s.addEventListener('pointerleave', () => clearTimeout(dwell));
+    });
+    // the photos drop onto the pile as they come into view
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px' });
+      shots.forEach(s => { s.classList.add('wait'); io.observe(s); });
+    }
+  }
+
   /* --- hover reveal ---------------------------------------------------- *
    * A soft circle follows the mouse and shows what lies "underneath":
    *   · the Air Jordan outline → the photograph it was traced from
    *   · the shoe from above / the pair → the next colourway
    *   · the originals → the next OG colourway
+   * On touch screens the same circle opens under a finger that is held still for a moment,
+   * and then follows it; a finger that moves straight away scrolls the page as usual.
    * The circle is filled with the photo's own backdrop colour first and the photo is
    * drawn inside it, so the picture's rectangle never shows at the circle's edge.
    * -------------------------------------------------------------------- */
   const Reveal = (() => {
-    if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return null;
     const cv = $('#liq'), c = cv.getContext('2d');
     const lay = document.createElement('canvas'), lc = lay.getContext('2d');
     if (!c || !lc) return null;
@@ -576,21 +618,60 @@
 
     let W = 0, H = 0, D = 1;
     function size() {
-      D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      const nd = Math.min(devicePixelRatio || 1, 2), nw = innerWidth, nh = innerHeight;
+      if (nd === D && nw === W && nh === H) return;
+      D = nd; W = nw; H = nh;
       cv.width = lay.width = Math.round(W * D); cv.height = lay.height = Math.round(H * D);
     }
     size(); addEventListener('resize', size);
 
-    let mx = -999, my = -999, px = 0, py = 0, seen = false, inside = false, vis = 0, R = 0;
+    let mx = -999, my = -999, px = 0, py = 0, lift = 0, seen = false, inside = false, vis = 0, R = 0, drawn = false;
+    let held = null, inl = null, stay = 0;
     const mode = { jordan: 0, above: 0, og: 0 };
     let last = { ground: '#fff' };
     addEventListener('pointermove', e => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY; inside = true;
+      mx = e.clientX; my = e.clientY; inside = true; lift = 0; inl = null;
       if (!seen) { seen = true; px = mx; py = my; }
     }, { passive: true });
     document.addEventListener('mouseleave', () => { inside = false; });
-    document.addEventListener('mouseenter', () => { inside = true; });
+    // (coming back in is picked up by pointermove; phones fake a mouseenter after every tap)
+
+    // touch: hold still for HOLD ms to open the circle; from then on the finger moves it and
+    // the page stays put. The only non-passive listeners sit on the pictures themselves.
+    const HOLD = 170, SLOP = 9;
+    let holdT = 0, sx = 0, sY = 0;
+    const open = () => {
+      held = true; clearTimeout(stay);
+      mx = sx; my = sY; lift = 46;
+      px = mx; py = my - lift; seen = inside = true; R = 0;
+    };
+    const end = () => { clearTimeout(holdT); if (held) { held = null; inside = false; } };
+    const touchable = (el, img) => {
+      el.addEventListener('touchstart', e => {
+        clearTimeout(holdT);
+        if (e.touches.length > 1) return end();
+        sx = e.touches[0].clientX; sY = e.touches[0].clientY;
+        holdT = setTimeout(() => { inl = img || null; open(); }, HOLD);
+      }, { passive: true });
+      el.addEventListener('touchmove', e => {
+        const t = e.touches[0];
+        if (held) { if (e.cancelable) e.preventDefault(); mx = t.clientX; my = t.clientY; }
+        else if (Math.hypot(t.clientX - sx, t.clientY - sY) > SLOP) clearTimeout(holdT);
+      }, { passive: false });
+      // a hold is a look, not a tap: it must not also switch the colour
+      el.addEventListener('touchend', e => { if (held && e.cancelable) e.preventDefault(); end(); }, { passive: false });
+      el.addEventListener('touchcancel', end, { passive: true });
+      el.addEventListener('contextmenu', e => { if (held || e.pointerType === 'touch') e.preventDefault(); });
+    };
+    touchable(jordan); touchable(aboveImg); touchable(cPanel);
+    $$('.c-list .inl').forEach(im => touchable(im, im));
+    // a quick tap on the logo does nothing else, so it opens the circle for a moment too
+    jordan.addEventListener('click', e => {
+      if (!matchMedia('(hover: none)').matches || !revealOn.jordan) return;
+      sx = e.clientX; sY = e.clientY; inl = null; open(); held = null; lift = 0; py = my;
+      stay = setTimeout(() => { inside = false; }, 1500);
+    });
 
     const within = r => r && mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom;
     const ready = im => im && im.complete && im.naturalWidth > 0;
@@ -612,7 +693,7 @@
     }
 
     function frame(dt, t) {
-      px += (mx - px) * damp(.2, dt); py += (my - py) * damp(.2, dt);
+      px += (mx - px) * damp(.2, dt); py += (my - lift - py) * damp(.2, dt);
       vis += ((inside && seen ? 1 : 0) - vis) * damp(.1, dt);
 
       // what is under the pointer, and what would show through it
@@ -626,11 +707,12 @@
       const aImg = imgOf(revealOn.cross > .5 ? phPair : phTop, KEYS[(sel + 1) % KEYS.length]);
       let ar = null;
       if (revealOn.above > .02 && ready(aImg)) { ar = containRect(aboveImg, aImg); ar.R = clamp(ar.width * .16, 90, 150); tg.above = within(ar) ? revealOn.above : 0; }
-      const oImg = panelArts.find(a => a.dataset.k === nextOG());
+      const oImg = panelArts.find(a => a.dataset.k === (inl ? OG[(OG.indexOf(inl.closest('li').dataset.k) + 1) % OG.length] : nextOG()));
+      const oBox = inl || cPanel;                            // phones: each row shows its own shoe
       let or = null;
-      if (cPanel.offsetWidth && ready(oImg)) {
-        const r = cPanel.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < H) { or = containRect(cPanel, oImg); or.R = clamp(or.width * .2, 90, 150); tg.og = within(or) ? 1 : 0; }
+      if (oBox.offsetWidth && ready(oImg)) {
+        const r = oBox.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < H) { or = containRect(oBox, oImg); or.R = clamp(or.width * .2, 90, 150); tg.og = within(or) ? 1 : 0; }
       }
       for (const m in mode) mode[m] += ((tg[m] || 0) - mode[m]) * damp(.1, dt);
       const reveal = Math.max(mode.jordan, mode.above, mode.og);
@@ -643,9 +725,13 @@
       if (pick) last = pick;
       R += (((last.r && last.r.R) || 120) * (tg[top] ? 1 : 0) * vis - R) * damp(.09, dt);
 
+      if (R > 40 && reveal > .6) tried(top);
+
+      const show = R >= .5 && reveal >= .005 && !!last.img;
+      if (show !== drawn) { drawn = show; cv.classList.toggle('live', show); }   // no full-screen layer while idle
+      if (!show) return;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.clearRect(0, 0, cv.width, cv.height);
-      if (R < .5 || reveal < .005 || !last.img) return;
 
       lc.setTransform(D, 0, 0, D, 0, 0);
       lc.globalCompositeOperation = 'source-over'; lc.globalAlpha = 1; lc.filter = 'none';
@@ -678,7 +764,7 @@
   const railLinks = $$('#rail a').map(a => ({ a, k: a.getAttribute('href').slice(1) }));
   const veil = $('#veil');
   // how far into each pinned section to land, so its opening content is already on screen
-  const LAND = { intro: 0, shoe: 0, above: .14, colours: 0, archive: .08 };
+  const LAND = { intro: 0, wall: 0, shoe: 0, above: .14, colours: 0, archive: .08 };
   let snap = false, railOn = '', jumping = false;
   railLinks.forEach(({ a, k }) => a.addEventListener('click', e => {
     e.preventDefault();
@@ -761,6 +847,8 @@
     const run = (k, fn) => { const on = near(k); if (on || live[k]) fn(); live[k] = on; };
 
     run('intro', () => updateIntro(prog('intro', sy)));
+    const wc = sy > geo.wall.top - innerHeight * .65 ? '1' : '0';          // its hint waits for the photos
+    if (cues.wall.style.opacity !== wc) cues.wall.style.opacity = wc;
 
     // The rotation gets its own, softer inertia on top of the smoothed scroll,
     // so the shoe glides through the frames instead of stepping with the wheel.
