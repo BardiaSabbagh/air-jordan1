@@ -138,7 +138,8 @@
     swoosh.style.strokeDashoffset = '0';
     introDone = true;
     unlock();
-    document.documentElement.classList.add('rail-on', 'rail-intro');
+    document.documentElement.classList.add('rail-on');
+    if (!noHover.matches) document.documentElement.classList.add('rail-intro');
     setTimeout(() => document.documentElement.classList.remove('rail-intro'), 3200);
     window.scrollTo(0, 0);
     hint.style.opacity = 1;
@@ -764,7 +765,13 @@
   const railLinks = $$('#rail a').map(a => ({ a, k: a.getAttribute('href').slice(1) }));
   const veil = $('#veil'), rail = $('#rail');
   const noHover = matchMedia('(hover: none)');
-  let toldT = 0;
+  // phones: the list opens from a button and closes on a choice, a tap elsewhere, or scrolling
+  const railBtn = $('#railBtn');
+  const openRail = on => { rail.classList.toggle('open', on); railBtn.setAttribute('aria-expanded', String(on)); railBtn.setAttribute('aria-label', on ? 'Close the section list' : 'Jump to a section'); };
+  const railOpen = () => rail.classList.contains('open');
+  railBtn.addEventListener('click', () => openRail(!railOpen()));
+  document.addEventListener('pointerdown', e => { if (railOpen() && !rail.contains(e.target)) openRail(false); }, { passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && railOpen()) { openRail(false); railBtn.focus(); } });
   // how far into each pinned section to land, so its opening content is already on screen
   const LAND = { intro: 0, wall: 0, shoe: 0, above: .14, colours: 0, archive: .08 };
   let snap = false, railOn = '', jumping = false;
@@ -772,15 +779,13 @@
     e.preventDefault();
     if (!introDone || jumping || !geo[k]) return;
     jumping = true;
-    if (noHover.matches) a.blur();
+    openRail(false);
     veil.classList.add('on');
     setTimeout(() => {
       // phones have a line of text above the photo wall: land so that it shows
       const back = k === 'wall' && noHover.matches ? innerHeight * .3 : 0;
       window.scrollTo(0, geo[k].top - back + (LAND[k] || 0) * Math.max(0, geo[k].h - innerHeight));
       snap = true;
-      // phones have no hover, so the name of the section shows for a moment after a tap, then goes
-      if (noHover.matches) { rail.classList.add('told'); clearTimeout(toldT); toldT = setTimeout(() => rail.classList.remove('told'), 1600); }
       setTimeout(() => { veil.classList.remove('on'); jumping = false; }, 60);
     }, reduce ? 0 : 230);
   }));
@@ -829,7 +834,7 @@
   }, { passive: true });
   // a finger still on the screen is holding the spin there on purpose: wait until it lifts
   addEventListener('touchstart', () => { touching = true; clearTimeout(settleT); }, { passive: true });
-  addEventListener('touchmove', () => { if (rail.classList.contains('told')) rail.classList.remove('told'); }, { passive: true });
+  addEventListener('touchmove', () => { if (railOpen()) openRail(false); }, { passive: true });
   addEventListener('touchend', () => { touching = false; clearTimeout(settleT); settleT = setTimeout(settle, SNAP_MS); }, { passive: true });
   addEventListener('touchcancel', () => { touching = false; }, { passive: true });
 

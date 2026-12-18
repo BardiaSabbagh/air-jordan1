@@ -49,14 +49,24 @@ html.rail-on #rail{opacity:1;pointer-events:auto}
 }
 #rail a:focus-visible{outline:none}
 #rail a:focus-visible i{outline:1.5px solid #fff;outline-offset:3px}
+#railBtn{display:none}
+#railList{display:contents}
 @media (hover:none){
-  /* no blend mode on phones (they can leave old dots and names painted): black dots with a white rim instead */
-  #rail{right:6px;gap:0;mix-blend-mode:normal}
-  #rail a{height:30px;padding-left:14px}
-  #rail i{width:7px;height:7px;border:0;background:#fff;box-shadow:0 0 0 1px var(--ink),0 0 0 2.5px rgba(255,255,255,.85)}
+  /* phones: one small button in the corner; the list only exists while it is open */
+  #rail{top:8px;right:8px;transform:none;display:block;mix-blend-mode:normal}
+  #railBtn{display:grid;place-items:center;width:44px;height:44px;-webkit-tap-highlight-color:transparent}
+  #railBtn b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--ink)}
+  #railBtn b::before,#railBtn b::after{content:"";grid-area:1/1;width:12px;height:1.5px;background:var(--ink);transform:translateY(-2.5px);transition:transform .25s}
+  #railBtn b::after{transform:translateY(2.5px)}
+  #rail.open #railBtn b::before{transform:rotate(45deg)}
+  #rail.open #railBtn b::after{transform:rotate(-45deg)}
+  #railList{display:block;position:absolute;right:6px;top:46px;width:max-content;padding:6px 0;background:#fff;border:1px solid var(--ink);
+    opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+  #rail.open #railList{opacity:1;visibility:visible;transform:none}
+  #rail a{height:44px;padding:0 16px 0 22px;color:var(--ink)}
+  #rail span{opacity:1;transform:none}
+  #rail i{border-color:var(--ink)}
   #rail a.on i{background:var(--ink)}
-  #rail span{background:#fff;color:var(--ink);padding:3px 6px}
-  #rail.told a.on span{opacity:1;transform:none}
 }
 #veil{position:fixed;inset:0;background:#fff;z-index:55;opacity:0;pointer-events:none;transition:opacity .22s ease}
 #veil.on{opacity:1}
